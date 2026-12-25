@@ -23,33 +23,334 @@ h1{font-size:clamp(28px,5vw,42px);margin:8px 0 5px;letter-spacing:-.045em;font-w
 .gift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.gift{background:#121419;border:1px solid var(--line);border-radius:15px;padding:17px 12px;text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.gift-icon{font-size:37px;line-height:1}.gift-name{font-size:14px;font-weight:950}.gift-need{font-size:12px;color:var(--muted);font-weight:900}.gift button{margin-top:3px}.gift.locked{opacity:.62}.gift.unlocked{border-color:#70977d;background:#19251e}
 .gift-modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.gift-modal.show{display:flex}.modal-card{width:min(420px,100%);background:#1b1e24;border:1px solid #48534c;border-radius:18px;padding:28px;text-align:center}.modal-icon{font-size:58px}.modal-card h2{font-weight:950;margin:12px 0 8px}.modal-card p{color:var(--muted);font-weight:800}
 .cert-stamp{display:inline-block;border:2px solid var(--green);color:var(--green);padding:9px 18px;border-radius:8px;letter-spacing:.14em;font-size:12px;margin:10px auto;font-weight:950}.cert-footer{font-size:11px;line-height:1.7;letter-spacing:.04em}.certificate{border:2px solid #a8e6c1!important;box-shadow:0 0 0 6px #a8e6c122 inset}.home-log{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;background:#121419;border:1px solid var(--line);border-radius:10px;font-size:12px}.home-log b{color:var(--green);white-space:nowrap}
+
+/* LIFE XP refined controls */
+:root{--accent:#b8c7ff;--accent-ink:#111827;--soft:#202637;--panel:#171b27;--bg:#0e111a;--line:#2b3345;--text:#f4f6fb;--muted:#aab3c5}
+body{font-weight:550;letter-spacing:-.01em;background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 42%),var(--bg)}
+.card,.motivation{box-shadow:0 12px 35px #0002;backdrop-filter:blur(10px)}
+.motivation{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel));}
+.motivation .quote{font-weight:800}
+.brand{color:var(--accent)}.pill{background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--accent)}
+.btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.navbtn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fill,.taskbar div{background:var(--accent)}.xp,.home-log b{color:var(--accent)}
+.auth-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:0 0 18px}
+.auth-card,.theme-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}
+.auth-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.auth-fields input{width:100%;min-width:0}.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.auth-status{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:18px}.theme-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.theme-row select{max-width:100%;width:100%}.user-line{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:7px}
+@media(max-width:700px){.auth-panel{grid-template-columns:1fr}.auth-fields{grid-template-columns:1fr}}
+
 @media print{body *{visibility:hidden!important}.gift-modal.show,.gift-modal.show *{visibility:visible!important}.gift-modal.show{position:static;display:block!important;background:white!important;padding:0!important}.certificate{width:100%!important;max-width:none!important;min-height:90vh!important;margin:0!important;background:white!important;color:#15251b!important;border:8px double #47785a!important;box-shadow:none!important;display:flex;flex-direction:column;justify-content:center}.certificate p{color:#31483a!important}.certificate .cert-stamp{color:#28613e!important;border-color:#28613e!important}.certificate .actions{display:none!important}.certificate .kicker{color:#47785a!important}}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.6;font-weight:800}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8fff4;color:#082319;padding:12px 17px;border-radius:12px;font-weight:950;box-shadow:0 8px 30px #0005;display:none;z-index:60}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}.snowflake{position:absolute;top:-24px;color:#fff;opacity:.8;text-shadow:0 0 8px #bfe8ff;user-select:none;animation:snowfall linear infinite}@keyframes snowfall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 .click-snow{position:fixed;pointer-events:none;z-index:55;color:#fff;text-shadow:0 0 8px #d9f2e3;animation:burst .85s ease-out forwards}@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.snowflake,.click-snow{animation:none;display:none}}@media(max-width:800px){.grid{grid-template-columns:1fr}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.wrap{padding:19px 12px 40px}.card{padding:15px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:18px}.weekgrid{gap:4px}.day{padding:8px 2px}.motivation{padding:20px 15px}}
+
+/* ===== LIFE XP / JOJO-inspired premium neon skin ===== */
+:root{
+  --neon-cyan:#35dff5;
+  --neon-violet:#9b5cff;
+  --glow-pink:rgba(255,65,190,.22);
+  --glow-cyan:rgba(53,223,245,.13);
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 82% 9%,var(--glow-pink),transparent 34%),
+    radial-gradient(ellipse at 8% 38%,var(--glow-cyan),transparent 30%),
+    radial-gradient(ellipse at 50% 100%,rgba(111,44,170,.12),transparent 42%),
+    var(--bg);
+  font-weight:550;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.32;
+  background-image:radial-gradient(circle at 15% 22%,#ff5bc8 1px,transparent 1.8px),
+    radial-gradient(circle at 75% 35%,#35dff5 1px,transparent 1.8px),
+    radial-gradient(circle at 42% 78%,#a56aff 1px,transparent 1.8px);
+  background-size:170px 190px,230px 210px,270px 250px;
+}
+.wrap{max-width:1160px;padding:30px 22px 64px}
+.top{
+  position:relative;padding:15px 18px;margin:0 0 24px;
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+  border-radius:16px;background:color-mix(in srgb,var(--panel) 86%,transparent);
+  box-shadow:0 10px 35px #0005,0 0 28px color-mix(in srgb,var(--accent) 8%,transparent);
+  backdrop-filter:blur(18px)
+}
+.brand{color:var(--accent);font-size:12px;letter-spacing:.16em}
+.date{letter-spacing:.04em}
+.motivation{
+  position:relative;overflow:hidden;text-align:left;padding:27px 30px;
+  border-radius:20px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  background:linear-gradient(112deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel) 55%,color-mix(in srgb,var(--neon-cyan) 9%,var(--panel)));
+  box-shadow:0 16px 45px #0006,0 0 42px color-mix(in srgb,var(--accent) 10%,transparent)
+}
+.motivation:after{
+  content:"✦";position:absolute;right:28px;top:12px;font-size:72px;line-height:1;
+  color:color-mix(in srgb,var(--accent) 20%,transparent);pointer-events:none
+}
+.motivation .kicker{color:var(--accent);letter-spacing:.2em}
+.motivation .quote{max-width:850px;margin:13px 0 8px;font-weight:850;letter-spacing:-.035em}
+.motivation .quote-sub{max-width:760px}
+h1{font-size:clamp(32px,5.2vw,50px);letter-spacing:-.055em;margin:18px 0 4px}
+.sub{font-size:14px}
+.auth-panel{grid-template-columns:1.18fr .82fr;gap:16px}
+.auth-card,.theme-card,.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,#fff 4%),var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));
+  border-radius:19px;box-shadow:0 14px 38px #0005, inset 0 1px #ffffff08;
+  backdrop-filter:blur(14px)
+}
+.auth-card,.theme-card{padding:21px}
+.card{padding:22px}
+.card:before,.auth-card:before,.theme-card:before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 65%,transparent),transparent)
+}
+.kicker{letter-spacing:.16em}
+.section-title{letter-spacing:-.025em}
+.section-sub{line-height:1.55}
+.nav{gap:10px;margin:0 0 18px}
+.navbtn{
+  background:color-mix(in srgb,var(--panel) 88%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));
+  border-radius:12px;padding:12px 17px;transition:.2s ease
+}
+.navbtn:hover,.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.navbtn.active{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(105deg,var(--accent),var(--neon-violet) 62%,var(--neon-cyan));
+  box-shadow:0 5px 22px color-mix(in srgb,var(--accent) 28%,transparent)
+}
+.hero{background:
+  radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 48%),
+  linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 85%,#080611))}
+.big{font-size:clamp(38px,5vw,54px)}
+.big>span:first-child{background:linear-gradient(100deg,var(--accent),var(--neon-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar,.taskbar{background:color-mix(in srgb,var(--line) 80%,#080710)}
+.fill,.taskbar div{background:linear-gradient(90deg,var(--accent),var(--neon-violet),var(--neon-cyan));box-shadow:0 0 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+.stat,.historyrow,.day,.gift,.home-log{
+  background:color-mix(in srgb,var(--bg) 66%,var(--panel));
+  border-color:color-mix(in srgb,var(--accent) 16%,var(--line))
+}
+.stat b{color:var(--text)}
+.pill{
+  background:color-mix(in srgb,var(--accent) 15%,var(--panel));
+  color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)
+}
+.btn{
+  color:#fff;border:0;border-radius:11px;
+  background:linear-gradient(105deg,var(--accent),var(--neon-violet) 65%,var(--neon-cyan));
+  box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 22%,transparent);
+  transition:transform .18s ease,filter .18s ease
+}
+.btn.secondary{
+  color:var(--text);background:color-mix(in srgb,var(--panel) 85%,#fff 3%);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:none
+}
+input,select{
+  background:color-mix(in srgb,var(--bg) 84%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 23%,var(--line));
+  border-radius:11px;padding:12px 13px;outline:none
+}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.xp,.home-log b{color:var(--accent)}
+.rest{border-color:#a78bfa66;background:#a78bfa12;color:#e7d9ff}
+.gift.unlocked{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel));box-shadow:0 0 24px color-mix(in srgb,var(--accent) 10%,transparent)}
+.modal-card{background:linear-gradient(145deg,var(--panel),#100b18);border-color:var(--accent)}
+.cert-stamp{border-color:var(--accent);color:var(--accent)}
+.toast{background:linear-gradient(100deg,var(--accent),var(--neon-cyan));color:#100b18}
+footer{font-weight:550;letter-spacing:.01em}
+@media(max-width:700px){
+  .wrap{padding:17px 12px 42px}
+  .top{padding:13px 14px;align-items:flex-start;flex-direction:column}
+  .motivation{padding:22px 18px}
+  .motivation:after{font-size:48px;right:14px}
+  .auth-panel{grid-template-columns:1fr}
+  .card,.auth-card,.theme-card{padding:17px}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .navbtn{padding:11px 9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.navbtn{transition:none}}
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--font-ui:'DM Sans',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Space Grotesk','DM Sans',sans-serif}
+html,body,button,input,select{font-family:var(--font-ui)!important}
+body{font-weight:450!important;letter-spacing:0!important;line-height:1.55}
+h1,h2,h3,.brand,.navbtn,.section-title,.big,.kicker,.motivation .quote{font-family:var(--font-display)!important}
+h1{font-weight:700!important;letter-spacing:-.045em!important}
+.section-title{font-weight:650!important;letter-spacing:-.025em}
+.kicker{font-weight:700!important;letter-spacing:.14em}
+.brand{font-weight:700!important}
+.navbtn{font-weight:650!important;letter-spacing:0}
+button{font-weight:650}
+input,select{font-weight:500!important}
+.muted,.sub,.section-sub,.date,.user-line,.auth-status{font-weight:450!important}
+
+
+/* ===== Compact app shell / page navigation ===== */
+.app-header{
+  position:sticky;top:0;z-index:30;margin:0 -22px 24px;padding:12px 22px 10px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));
+  backdrop-filter:blur(22px);
+}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 auto 11px;max-width:1160px;padding:2px 0 10px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:17px;letter-spacing:.08em}
+.brand-mark{font-size:20px;color:var(--accent);text-shadow:0 0 18px var(--accent)}
+.brand small{font-family:var(--font-ui);font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin-left:3px}
+.header-right{display:flex;align-items:center;gap:15px}
+.header-status{display:inline-flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.13em;color:var(--muted);font-weight:700}
+.header-status i{width:7px;height:7px;border-radius:50%;background:#4ce0a1;box-shadow:0 0 10px #4ce0a1}
+.nav{max-width:1160px;margin:0 auto;display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 2px;scrollbar-width:thin}
+.navbtn{white-space:nowrap;padding:9px 14px;border-radius:10px;font-size:12px;flex:0 0 auto}
+.view{display:none;animation:pageIn .22s ease}
+.view.active{display:block}
+@keyframes pageIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#overviewView>.motivation{margin-top:0;margin-bottom:20px}
+#overviewView>h1{margin-top:0}
+.settings-intro{margin-bottom:14px}
+#settingsView .auth-panel{margin:0}
+#settingsView .auth-card,#settingsView .theme-card{min-width:0}
+#settingsView .auth-panel{grid-template-columns:1.1fr .9fr}
+footer{margin-top:26px}
+@media(max-width:700px){
+ .app-header{margin:0 -12px 18px;padding:10px 12px 8px}
+ .top{align-items:center;flex-direction:row;padding-bottom:8px}
+ .brand{font-size:15px}.brand small{display:none}
+ .header-right{gap:8px}.header-status{display:none}
+ .nav{gap:6px}.navbtn{padding:9px 11px;font-size:11px}
+ #settingsView .auth-panel{grid-template-columns:1fr}
+}
+@media(min-width:701px){.wrap{padding-top:0}}
+
+
+/* ===== Ambient starfield + gentle scroll motion (no holiday or click effects) ===== */
+body:before{
+ content:"";position:fixed;inset:-12%;pointer-events:none;z-index:-1;opacity:.30;
+ background-image:
+  radial-gradient(circle at 12% 18%,#ff62ce 1px,transparent 1.8px),
+  radial-gradient(circle at 72% 34%,#42e7ff 1px,transparent 1.8px),
+  radial-gradient(circle at 44% 78%,#b58aff 1px,transparent 1.8px),
+  radial-gradient(circle at 88% 82%,#ffffff 1px,transparent 1.8px);
+ background-size:190px 210px,250px 230px,290px 260px,340px 300px;
+ animation:starDrift 48s linear infinite alternate;
+}
+@keyframes starDrift{
+ 0%{transform:translate3d(-.5%,0,0)}
+ 50%{transform:translate3d(.8%,-.7%,0)}
+ 100%{transform:translate3d(-.4%,.8%,0)}
+}
+.view.active .card,.view.active .auth-card,.view.active .theme-card{
+ animation:cardArrive .42s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes cardArrive{from{opacity:.72;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.scroll-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+.card,.stat,.gift,.historyrow,.day{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+@media(hover:hover){
+ .stat:hover,.gift:hover{transform:translateY(-3px)}
+}
+.color-controls{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;
+ margin-top:16px;padding-top:14px;border-top:1px solid var(--line)
+}
+.color-controls label{font-size:12px;color:var(--muted);font-weight:650}
+.color-controls input[type=color]{
+ width:44px;height:34px;min-width:44px;padding:3px;border-radius:9px;cursor:pointer;
+ background:var(--bg);border:1px solid var(--line)
+}
+.color-controls button{grid-column:1/-1;justify-self:start}
+@media(prefers-reduced-motion:reduce){
+ body:before{animation:none}
+ .scroll-reveal{opacity:1;transform:none;transition:none}
+ .view.active .card,.view.active .auth-card,.view.active .theme-card{animation:none}
+}
+
+
+.color-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.color-actions .btn{font-size:11px;padding:10px 13px}
+#applyDefaultTheme{background:linear-gradient(105deg,#ff4fc8,#9b5cff 65%,#35dff5);color:#fff;border:0}
+
+
+/* Visible, gently drifting starfield layer */
+body{isolation:isolate}
+.starfield{
+ position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+ opacity:.88;contain:strict;
+}
+.wrap{position:relative;z-index:1}
+.starfield .stars{
+ position:absolute;inset:-18%;
+ display:block;will-change:transform;
+ background-repeat:repeat;
+}
+.stars-a{
+ opacity:.90;
+ background-image:
+  radial-gradient(1.4px 1.4px at 22px 34px,rgba(255,255,255,.95) 98%,transparent),
+  radial-gradient(1px 1px at 91px 118px,rgba(255,105,210,.9) 98%,transparent),
+  radial-gradient(1.5px 1.5px at 173px 72px,rgba(126,225,255,.95) 98%,transparent);
+ background-size:230px 190px;
+ animation:starsFloatA 12s ease-in-out infinite alternate, starsTwinkle 2.8s ease-in-out infinite alternate;
+}
+.stars-b{
+ opacity:.5;
+ background-image:
+  radial-gradient(2px 2px at 48px 58px,rgba(190,145,255,.9) 98%,transparent),
+  radial-gradient(1px 1px at 142px 164px,rgba(255,255,255,.85) 98%,transparent),
+  radial-gradient(1px 1px at 205px 22px,rgba(73,222,255,.8) 98%,transparent);
+ background-size:280px 240px;
+ animation:starsFloatB 17s ease-in-out infinite alternate, starsTwinkle 3.6s ease-in-out infinite alternate-reverse;
+}
+.stars-c{
+ opacity:.28;
+ background-image:radial-gradient(1px 1px at 35px 85px,white 98%,transparent),radial-gradient(1px 1px at 185px 35px,#ff8bd8 98%,transparent);
+ background-size:190px 170px;
+ animation:starsFloatC 9s ease-in-out infinite alternate, starsTwinkle 2.2s ease-in-out infinite alternate;
+}
+@keyframes starsFloatA{from{transform:translate3d(-8%,-3%,0)}to{transform:translate3d(8%,5%,0)}}
+@keyframes starsTwinkle{from{opacity:.35}to{opacity:1}}
+@keyframes starsFloatB{from{transform:translate3d(7%,-6%,0) scale(1)}to{transform:translate3d(-7%,6%,0) scale(1.04)}}
+@keyframes starsFloatC{from{transform:translate3d(-6%,5%,0)}to{transform:translate3d(6%,-5%,0)}}
+@media(prefers-reduced-motion:reduce){.starfield .stars{animation:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<div class="starfield" aria-hidden="true"><span class="stars stars-a"></span><span class="stars stars-b"></span><span class="stars stars-c"></span></div>
 <div class="wrap">
-  <div class="top"><div class="brand">✦ LIFE XP / PERSONAL DASHBOARD</div><div class="date" id="todayLabel"></div></div>
-  <div class="motivation">
-    <div class="kicker">A REMINDER</div>
-    <p class="quote">“Become someone your future self can depend on.”</p>
-    <p class="quote-sub">Keep your promises to yourself. One day at a time.</p>
-  </div>
-  <h1>Level up your life.</h1>
-  <p class="sub">Show up daily. Collect XP. Celebrate the work.</p>
-  <nav class="nav" aria-label="Dashboard sections">
-    <button class="navbtn active" data-view="overviewView">Overview</button>
-    <button class="navbtn" data-view="calculatorView">XP Calculator</button>
-    <button class="navbtn" data-view="giftsView">🎁 Gifts</button>
-    <button class="navbtn" data-view="analyticsView">History &amp; Stats</button>
-  </nav>
+  
+  <header class="app-header">
+    <div class="top">
+      <div class="brand"><span class="brand-mark">✦</span><span>LIFE XP</span><small>PERSONAL DASHBOARD</small></div>
+      <div class="header-right"><div class="date" id="todayLabel"></div><span class="header-status"><i></i> YOUR JOURNEY</span></div>
+    </div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <button class="navbtn active" data-view="overviewView">Overview</button>
+      <button class="navbtn" data-view="calculatorView">XP Missions</button>
+      <button class="navbtn" data-view="giftsView">🎁 Gifts</button>
+      <button class="navbtn" data-view="analyticsView">History &amp; Stats</button>
+      <button class="navbtn" data-view="settingsView">⚙ Settings</button>
+    </nav>
+  </header>
+
 
 
   <main id="overviewView" class="view active">
+  <div class="motivation">
+    <div class="kicker">A REMINDER</div>
+    <p class="quote" id="dailyQuote">“Become someone your future self can depend on.”</p>
+    <p class="quote-sub" id="dailyQuoteSub">Keep your promises to yourself. One day at a time.</p>
+  </div>
+  <h1>Level up your life.</h1>
+  <p class="sub">Show up daily. Collect XP. Celebrate the work.</p>
   <div class="grid">
     <section class="card hero">
       <div class="row"><div class="kicker">Your party mission</div><span class="pill">✦ 5,000 XP GOAL</span></div>
@@ -125,20 +426,171 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-
       <div class="gift-grid" id="giftGrid"></div>
     </section>
   </main>
-  <footer>Built for your routine · No trading tasks included · Data stays in this browser unless you export it.<br>Tip: Use the same browser and device so your saved progress stays available.</footer>
+
+  <main id="settingsView" class="view">
+    <section class="card settings-intro">
+      <div class="kicker">YOUR SPACE</div>
+      <h2 class="section-title">Account &amp; appearance</h2>
+      <p class="section-sub">Manage your sign-in, cloud backup and dashboard colors here.</p>
+    </section>
+    <section class="card" id="missionSettings" style="margin-bottom:16px">
+      <div class="kicker">MISSION BUILDER</div>
+      <h2 class="section-title" style="margin-top:7px">Manage missions &amp; target time</h2>
+      <p class="section-sub">Add your own missions, edit their target time, and let LIFE XP calculate points from your actual time.</p>
+      <div id="unlockStatus" class="rest" style="margin-bottom:14px">Time upgrades unlock after 6 completed business days and at least 80% weekly routine XP.</div>
+      <div id="missionTimeEditor"></div>
+      <div class="controls" style="margin-top:14px;align-items:end">
+        <label>Mission name<br><input id="newMissionName" type="text" maxlength="45" placeholder="e.g. Language practice"></label>
+        <label>Target time (minutes)<br><input id="newMissionTarget" type="number" min="1" max="30" value="30"></label>
+        <label>Max XP<br><input id="newMissionXP" type="number" min="1" max="100" value="10"></label>
+        <button class="btn" id="addMissionBtn" type="button">＋ Add mission</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:10px">Custom missions can be added anytime. A time-change unlock requires 6 completed business days AND at least 480/600 routine XP (80%) in that week. Each unlock allows one mission time change of up to 30 minutes; earn another qualifying week for the next unlock.</p>
+    </section>
+    <section class="auth-panel" aria-label="Account and appearance">
+    <div class="auth-card">
+      <div class="kicker">YOUR ACCOUNT · CLOUD BACKUP</div>
+      <h2 class="section-title" style="margin-top:7px">Create your ID or sign in</h2>
+      <p class="section-sub">Use email and password, or continue securely with Google.</p>
+      <div class="auth-fields"><input id="authEmail" type="email" autocomplete="email" placeholder="Email address"><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Password (6+ characters)"></div>
+      <div class="auth-actions"><button class="btn" id="signupBtn">Create account</button><button class="btn secondary" id="loginBtn">Sign in</button><button class="btn secondary" id="googleBtn">Continue with Google</button><button class="btn secondary" id="logoutBtn" style="display:none">Sign out</button></div>
+      <div class="user-line" id="userLine">Not signed in · Your progress remains saved on this device.</div>
+      <p class="auth-status" id="authStatus" aria-live="polite">Sign in to back up your XP progress to the cloud.</p>
+    </div>
+    <div class="theme-card">
+      <div class="kicker">PERSONALIZE YOUR SPACE</div><h2 class="section-title" style="margin-top:7px">Choose your vibe</h2>
+      <p class="section-sub">Switch accent colors anytime. Your choice is saved on this device.</p>
+      <div class="theme-row"><select id="themeSelect" aria-label="Choose color theme"><option value="midnight">01 · Neon Midnight — Pink / Cyan</option><option value="forest">02 · Cyber Forest — Emerald / Mint</option><option value="sand">03 · Warm Sand — Amber / Cream</option><option value="ocean">04 · Deep Ocean — Cyan / Ice</option><option value="mono">05 · Pure Minimal — Silver / White</option><option value="rose">06 · Soft Rose — Rose / Lavender</option></select></div>
+      <div class="color-controls">
+        <label for="fontColor">Font color</label><input type="color" id="fontColor" value="#f7f2ff" aria-label="Choose font color">
+        <label for="accentColor">Accent color</label><input type="color" id="accentColor" value="#ff4fc8" aria-label="Choose accent color">
+        <div class="color-actions"><button class="btn secondary" id="applyDefaultTheme" type="button">✦ Apply default</button><button class="btn secondary" id="resetColors" type="button">Reset custom colors</button></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>Built for your routine · No trading tasks included · Your progress is saved on this device and backed up to your account when signed in.<br>Use the same account to sync across devices.</footer>
 </div>
-<div class="snow" id="snow" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>\n<div class="gift-modal" id="giftModal" role="dialog" aria-modal="true"><div class="modal-card certificate" id="certificateCard"><div class="modal-icon" id="modalGiftIcon">🎁</div><div class="kicker">LIFE XP · MILESTONE AWARD</div><h2 id="modalGiftTitle">Gift unlocked!</h2><p id="modalGiftText">You earned this milestone.</p><div class="cert-stamp" id="certStamp">✦ CERTIFIED ✦</div><p id="certMeta" class="cert-footer">Milestone: 500 XP · Awarded: today</p><p class="cert-footer">Awarded for effort, consistency &amp; showing up.<br><b>THE LIFE XP CHALLENGE</b></p><div class="actions" style="justify-content:center"><button class="btn" id="printCertificate">Print / Save PDF</button><button class="btn secondary" id="closeGiftModal">Close</button></div></div></div>
 <script>
 const GOAL=5000, DAILY_MAX=100;
-const baseTasks=[
+let baseTasks=[
  {id:'wake',name:'Wake up by 6:00 AM + bath',icon:'🌅',base:20,xp:15,kind:'wake',hint:'Wake by 6:00 AM and enter bath/prep minutes. Full XP needs both.'},
  {id:'med',name:'Meditation',icon:'🧘',base:15,xp:15,kind:'time',hint:'Week 1 target: 15 minutes.'},
  {id:'read',name:'Reading / Study',icon:'📚',base:30,xp:25,kind:'time',hint:'Week 1 target: 30 minutes.'},
  {id:'workout',name:'Workout',icon:'🏋️',base:30,xp:25,kind:'time',hint:'Week 1 target: 30 minutes.'},
  {id:'sleep',name:'Sleep',icon:'🌙',base:480,xp:20,kind:'sleep',hint:'Keep the target at 8 hours. Recovery matters.'}
 ];
+// Mission settings persist independently from daily XP history.
+const MISSION_SETTINGS_KEY='lifeXP_mission_settings_v1';
+let missionSettings={custom:[],targetOverrides:{},usedTimeUnlocks:0};
+try{
+ const savedMissionSettings=JSON.parse(localStorage.getItem(MISSION_SETTINGS_KEY)||'null');
+ if(savedMissionSettings&&typeof savedMissionSettings==='object'){
+  missionSettings={...missionSettings,...savedMissionSettings};
+  missionSettings.custom=Array.isArray(savedMissionSettings.custom)?savedMissionSettings.custom:[];
+  missionSettings.targetOverrides=savedMissionSettings.targetOverrides&&typeof savedMissionSettings.targetOverrides==='object'?savedMissionSettings.targetOverrides:{};
+  missionSettings.usedTimeUnlocks=Math.max(0,Number(savedMissionSettings.usedTimeUnlocks)||0);
+ }
+}catch(err){console.warn('Could not restore mission settings:',err);}
+baseTasks.push(...missionSettings.custom);
 const $=id=>document.getElementById(id);
+// Supabase public project configuration. Never put a service-role key in a browser app.
+const SUPABASE_URL='https://yjbivomjekhlgypwlkuf.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_8ghnuJINRy64GGHYDr3Gvw_dQTxvwtI';
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let activeUser=null, cloudBusy=false;
+const themes={
+ midnight:{bg:'#080710',panel:'#15101f',line:'#392344',text:'#f7f2ff',muted:'#b8a9c7',accent:'#ff4fc8',ink:'#210d24'},
+ forest:{bg:'#09130f',panel:'#111f19',line:'#28483a',text:'#effaf3',muted:'#a8c4b3',accent:'#65e6a7',ink:'#092016'},
+ sand:{bg:'#17130e',panel:'#241d16',line:'#51402d',text:'#fff7e9',muted:'#c9b79a',accent:'#e8b86b',ink:'#251809'},
+ ocean:{bg:'#07131d',panel:'#102332',line:'#24516a',text:'#effaff',muted:'#a5c8d9',accent:'#42d9f5',ink:'#06202a'},
+ mono:{bg:'#090a0d',panel:'#15171b',line:'#30343b',text:'#f5f6f8',muted:'#aeb4bf',accent:'#d5dbe5',ink:'#17191d'},
+ rose:{bg:'#180b16',panel:'#251222',line:'#51304a',text:'#fff2fa',muted:'#d0aec7',accent:'#ff78b8',ink:'#2b1022'}
+};
+function applyTheme(name,save=true){const t=themes[name]||themes.midnight;const root=document.documentElement;Object.entries({bg:'--bg',panel:'--panel',line:'--line',text:'--text',muted:'--muted',accent:'--accent'}).forEach(([k,v])=>root.style.setProperty(v,t[k]));root.style.setProperty('--accent-ink',t.ink);if($('themeSelect'))$('themeSelect').value=themes[name]?name:'midnight';if(save)localStorage.setItem('lifeXP_theme',name);}
+
+
+const curatedPalettes={
+ midnight:{font:'#F7F2FF',accent:'#FF4FC8'},
+ forest:{font:'#F0FFF6',accent:'#59E6A8'},
+ sand:{font:'#FFF7E8',accent:'#E9B96E'},
+ ocean:{font:'#EFFBFF',accent:'#42D9F5'},
+ mono:{font:'#F5F6F8',accent:'#C9D1DE'},
+ rose:{font:'#FFF2FA',accent:'#FF78B8'}
+};
+function applyCuratedPalette(key,persist=true){
+ const palette=curatedPalettes[key]||curatedPalettes.midnight;
+ $('fontColor').value=palette.font;
+ $('accentColor').value=palette.accent;
+ applyCustomColors(persist);
+}
+
+function applyCustomColors(save=true){
+ const root=document.documentElement;
+ const font=$('fontColor')?.value||'#f7f2ff';
+ const accent=$('accentColor')?.value||'#ff4fc8';
+ root.style.setProperty('--text',font);
+ root.style.setProperty('--accent',accent);
+ root.style.setProperty('--accent-ink',accent);
+ if($('fontColor'))$('fontColor').value=font;
+ if($('accentColor'))$('accentColor').value=accent;
+ if(save){
+  localStorage.setItem('lifeXP_fontColor',font);
+  localStorage.setItem('lifeXP_accentColor',accent);
+ }
+}
+function loadCustomColors(){
+ const font=localStorage.getItem('lifeXP_fontColor');
+ const accent=localStorage.getItem('lifeXP_accentColor');
+ if(font&&/^#[0-9a-f]{6}$/i.test(font))$('fontColor').value=font;
+ if(accent&&/^#[0-9a-f]{6}$/i.test(accent))$('accentColor').value=accent;
+ applyCustomColors(false);
+}
+
+const dailyMessages=[
+ ['“Become someone your future self can depend on.”','Keep your promises to yourself. One day at a time.'],
+ ['“You do not need a perfect day. You need an honest effort.”','Start where you are. Give today your best available effort.'],
+ ['“Discipline is choosing what matters over what feels easy.”','Small choices become the shape of your life.'],
+ ['“Make progress so quietly that your results speak.”','Focus on the next useful action, not the applause.'],
+ ['“A promise kept to yourself builds self-trust.”','Every completed task is evidence that you can rely on yourself.'],
+ ['“Do the work. Let the mood catch up.”','You can begin before motivation arrives.'],
+ ['“Your future is built in ordinary moments.”','Treat the small routines like they matter — because they do.'],
+ ['“Consistency beats intensity that disappears.”','Return to the plan, especially after an imperfect day.'],
+ ['“You are allowed to grow at a human pace.”','Rest when needed. Keep moving with intention.'],
+ ['“One focused hour can change the direction of a day.”','Protect your attention and give one thing your full effort.'],
+ ['“Be proud of the effort nobody else can see.”','Private discipline creates public results over time.'],
+ ['“You become what you repeatedly practice.”','Practice the identity you want to live.']
+];
+function setDailyMessage(){const start=new Date(new Date().getFullYear(),0,0);const day=Math.floor((new Date()-start)/86400000);const msg=dailyMessages[day%dailyMessages.length];$('dailyQuote').textContent=msg[0];$('dailyQuoteSub').textContent=msg[1];}
+function setAuthStatus(msg){$('authStatus').textContent=msg;}
+function mergeProgress(local,remote){const merged={days:{...(remote?.days||{}),...(local?.days||{})},household:[],firstDate:local?.firstDate||remote?.firstDate||null};const byId=new Map();[...(remote?.household||[]),...(local?.household||[])].forEach(x=>byId.set(x.id||`${x.date}-${x.name}-${x.claimedAt}`,x));merged.household=[...byId.values()];const dates=[local?.firstDate,remote?.firstDate].filter(Boolean).sort();if(dates.length)merged.firstDate=dates[0];return merged;}
+async function cloudSave(){if(!supabaseClient||!activeUser||cloudBusy)return;cloudBusy=true;try{const {error}=await supabaseClient.from('life_xp_progress').upsert({user_id:activeUser.id,progress:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setAuthStatus('Cloud backup up to date · '+new Date().toLocaleTimeString());}catch(e){console.error(e);setAuthStatus('Cloud save failed: '+(e.message||'Check Supabase settings'));}finally{cloudBusy=false;}}
+async function loadCloudForUser(user){if(!supabaseClient||!user)return;setAuthStatus('Checking your cloud progress…');try{const {data,error}=await supabaseClient.from('life_xp_progress').select('progress').eq('user_id',user.id).maybeSingle();if(error)throw error;if(data?.progress){db=mergeProgress(db,data.progress);saveDB();render();renderGifts();renderHomeXP();setAuthStatus('Cloud progress synced with this device.');}else{await cloudSave();setAuthStatus('Your existing device progress has been backed up to your account.');}}catch(e){console.error(e);setAuthStatus('Sync issue: '+(e.message||'Please check table and RLS policies'));}}
+function updateAuthUI(session){activeUser=session?.user||null;$('userLine').textContent=activeUser?'Signed in as '+activeUser.email:'Not signed in · Your progress remains saved on this device.';$('signupBtn').style.display=activeUser?'none':'';$('loginBtn').style.display=activeUser?'none':'';$('googleBtn').style.display=activeUser?'none':'';$('logoutBtn').style.display=activeUser?'':'none';}
+async function initAuth(){if(!supabaseClient){setAuthStatus('Supabase library did not load. Refresh the page and try again.');return;}const {data:{session}}=await supabaseClient.auth.getSession();updateAuthUI(session);if(session)await loadCloudForUser(session.user);supabaseClient.auth.onAuthStateChange((event,session)=>{updateAuthUI(session);if(event==='SIGNED_IN'&&session?.user)setTimeout(()=>loadCloudForUser(session.user),0);});}
+$('signupBtn').addEventListener('click',async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){setAuthStatus('Enter a valid email and a password with at least 6 characters.');return;}setAuthStatus('Creating your account…');const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error){setAuthStatus(error.message);return;}if(data.session){updateAuthUI(data.session);await loadCloudForUser(data.user);}else setAuthStatus('Account created. Check your email to confirm, then sign in.');});
+$('loginBtn').addEventListener('click',async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){setAuthStatus('Enter your email and password.');return;}setAuthStatus('Signing in…');const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){setAuthStatus(error.message);return;}updateAuthUI(data.session);await loadCloudForUser(data.user);});
+$('googleBtn').addEventListener('click',async()=>{setAuthStatus('Opening Google sign-in…');const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)setAuthStatus(error.message);});
+$('logoutBtn').addEventListener('click',async()=>{await cloudSave();const {error}=await supabaseClient.auth.signOut();if(error){setAuthStatus(error.message);return;}updateAuthUI(null);setAuthStatus('Signed out. This device still keeps its local progress.');});
+$('themeSelect').addEventListener('change',e=>{
+ applyTheme(e.target.value,false);
+ applyCuratedPalette(e.target.value,true);
+});
+$('applyDefaultTheme').addEventListener('click',()=>{
+ $('themeSelect').value='midnight';
+ applyTheme('midnight',false);
+ applyCuratedPalette('midnight',true);
+});
+$('fontColor').addEventListener('input',()=>applyCustomColors());
+$('accentColor').addEventListener('input',()=>applyCustomColors());
+$('resetColors').addEventListener('click',()=>{
+ const key=$('themeSelect').value||'midnight';
+ localStorage.removeItem('lifeXP_fontColor');localStorage.removeItem('lifeXP_accentColor');
+ applyTheme(key,false);applyCuratedPalette(key,true);
+});
+
 function escapeHTML(v){return String(v).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const dateFromISO=s=>new Date(s+'T12:00:00');
@@ -174,7 +626,52 @@ function weekNumber(date){
  const days=Math.max(0,Math.floor((current-first)/86400000));
  return Math.floor(days/7)+1;
 }
-function targetFor(t,w){if(t.id==='wake'||t.id==='sleep')return t.base;return Math.round(t.base*(1+0.1*(w-1))*10)/10}
+function targetFor(t,w){
+ const fallback=(t.id==='wake'||t.id==='sleep'||t.custom)?t.base:Math.round(t.base*(1+0.1*(w-1))*10)/10;
+ return Number(missionSettings.targetOverrides[t.id]??fallback);
+}
+function completedBusinessDays(){return Object.keys(db.days).filter(d=>!isSaturday(d)).length}
+function qualifyingWeeklyUnlocks(){
+ const weeks=new Map();
+ Object.entries(db.days).forEach(([date,entry])=>{
+  if(isSaturday(date))return;
+  const start=weekStart(date);
+  const week=weeks.get(start)||{days:new Set(),xp:0};
+  week.days.add(date);week.xp+=Number(entry?.xp)||0;weeks.set(start,week);
+ });
+ // A week earns one upgrade only after all 6 business days are saved and
+ // at least 80% of the 600 routine XP target (480 XP) has been reached.
+ return [...weeks.values()].filter(week=>week.days.size>=6&&week.xp>=480).length;
+}
+function availableTimeUnlocks(){return Math.max(0,qualifyingWeeklyUnlocks()-(Number(missionSettings.usedTimeUnlocks)||0))}
+function saveMissionSettings(){localStorage.setItem(MISSION_SETTINGS_KEY,JSON.stringify(missionSettings));}
+function renderMissionSettings(){
+ const available=availableTimeUnlocks(), done=completedBusinessDays();
+ const currentWeekStart=weekStart(todayISO());
+ const currentWeekDays=Object.keys(db.days).filter(d=>!isSaturday(d)&&weekStart(d)===currentWeekStart).length;
+ const currentWeekXP=Object.entries(db.days).filter(([d])=>!isSaturday(d)&&weekStart(d)===currentWeekStart).reduce((sum,[,entry])=>sum+(Number(entry?.xp)||0),0);
+ const currentWeekPct=Math.min(100,currentWeekXP/600*100);
+ $('unlockStatus').innerHTML=`<b>Unlock rule: 6/6 business days + 80% weekly XP (480/600)</b><br>This week: ${currentWeekDays}/6 business days · ${Math.round(currentWeekPct)}% XP (${fmt(currentWeekXP)}/480 XP needed).<br>${available>0?`<span style="color:var(--green)">🔓 ${available} time upgrade(s) available.</span> You may change one mission by up to 30 minutes.`:`Complete all 6 business days and reach at least 480 routine XP this week. After using an unlock, the next one requires another qualifying 6-day week.`}`;
+ $('missionTimeEditor').innerHTML=baseTasks.map(t=>{
+  const target=targetFor(t,weekNumber(todayISO()));
+  const removable=t.custom?`<button class="btn secondary" type="button" data-remove-mission="${t.id}">Remove</button>`:'';
+  return `<div class="historyrow" style="gap:10px;flex-wrap:wrap"><span style="flex:1;min-width:130px">${t.icon||'✦'} ${escapeHTML(t.name)}</span><label style="font-size:12px">Target min <input type="number" min="1" max="600" value="${target}" data-target-mission="${t.id}" style="width:88px"></label>${removable}</div>`;
+ }).join('');
+ document.querySelectorAll('[data-target-mission]').forEach(el=>el.addEventListener('change',()=>{
+  const t=baseTasks.find(x=>x.id===el.dataset.targetMission);if(!t)return;
+  const next=Math.max(1,Math.min(600,Number(el.value)||1)),old=targetFor(t,weekNumber(todayISO()));
+  if(next!==old){
+   if(availableTimeUnlocks()<1){el.value=old;showToast('Locked: complete 6 business days and earn at least 480 routine XP (80%) in that week.');return;}
+   const increase=next-old;
+   if(increase>30){el.value=old;showToast('One unlock allows a maximum increase of 30 minutes.');return;}
+   missionSettings.usedTimeUnlocks=(Number(missionSettings.usedTimeUnlocks)||0)+1;
+  }
+  missionSettings.targetOverrides[t.id]=next;saveMissionSettings();renderMissionSettings();render();showToast('Mission target time updated. XP will calculate automatically.');
+ }));
+ document.querySelectorAll('[data-remove-mission]').forEach(el=>el.addEventListener('click',()=>{
+  const id=el.dataset.removeMission;missionSettings.custom=missionSettings.custom.filter(t=>t.id!==id);delete missionSettings.targetOverrides[id];baseTasks=baseTasks.filter(t=>t.id!==id);saveMissionSettings();renderMissionSettings();render();showToast('Custom mission removed.');
+ }));
+}
 function taskXP(t,actual,w,wakeTime){
  const target=targetFor(t,w);
  if(t.kind==='wake'){
@@ -191,7 +688,6 @@ function currentXP(){const w=weekNumber(todayISO());return baseTasks.reduce((s,t
 function homeXPFor(date){return db.household.filter(c=>c.date===date).reduce((sum,c)=>sum+(Number(c.xp)||0),0)}
 function allTotal(){return Object.values(db.days).reduce((s,d)=>s+(d.xp||0),0)+db.household.reduce((s,c)=>s+(Number(c.xp)||0),0)}
 function showToast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
-function makeSnow(){const host=$('snow');const flakes=['❄','❅','❆','•'];for(let i=0;i<34;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=flakes[i%flakes.length];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*14)+'px';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.setProperty('--drift',(-45+Math.random()*90)+'px');host.appendChild(f)}}
 function renderTasks(){
  const today=todayISO(), rest=isSaturday(today), w=weekNumber(today);
  $('weekPill').textContent=`WEEK ${w} TARGETS`;
@@ -207,14 +703,14 @@ function renderTasks(){
  }).join('');
  baseTasks.forEach(t=>{const el=$('in-'+t.id);if(el)el.addEventListener('input',e=>{inputs[t.id]=e.target.value;saveDraft();updateLiveOnly();});});
  const wt=$('wakeTime');if(wt)wt.addEventListener('input',e=>{inputs.wakeTime=e.target.value;saveDraft();updateLiveOnly()});
- $('liveXP').textContent=`${fmt(currentXP())} / 100`;
+ $('liveXP').textContent=`${fmt(currentXP())} / ${fmt(baseTasks.reduce((a,t)=>a+t.xp,0))}`;
  $('liveBar').style.width=`${Math.min(100,currentXP())}%`;
  $('todayXP').textContent=fmt((db.days[today]?.xp??currentXP())+homeXPFor(today));
  $('saveBtn').disabled=rest;
 }
 function updateLiveOnly(){
  const xp=currentXP();
- $('liveXP').textContent=`${fmt(xp)} / 100`;
+ $('liveXP').textContent=`${fmt(xp)} / ${fmt(baseTasks.reduce((a,t)=>a+t.xp,0))}`;
  $('liveBar').style.width=`${Math.min(100,xp)}%`;
  $('todayXP').textContent=fmt((db.days[todayISO()]?.xp??xp)+homeXPFor(todayISO()));
  baseTasks.forEach(t=>{
@@ -259,11 +755,11 @@ function render(){
 $('saveBtn').addEventListener('click',()=>{
  const today=todayISO();if(isSaturday(today)){showToast('Saturday is your rest day. Enjoy it!');return}
  const w=weekNumber(today);
- const xp=Math.min(100,baseTasks.reduce((s,t)=>s+taskXP(t,inputs[t.id],w,inputs.wakeTime),0));
+ const xp=baseTasks.reduce((s,t)=>s+taskXP(t,inputs[t.id],w,inputs.wakeTime),0);
  if(!db.firstDate)db.firstDate=today;
  db.days[today]={xp,inputs:{...inputs},week:w,savedAt:new Date().toISOString()};
  if(!saveDB()){showToast('Save failed: browser storage is blocked. Try downloading/opening the HTML in Brave.');return;}
- saveDraft();render();renderGifts();showToast(`Saved! ${fmt(xp)} XP added for today.`);
+ saveDraft();render();renderGifts();cloudSave();showToast(`Saved! ${fmt(xp)} XP added for today.`);
 });
 $('clearBtn').addEventListener('click',()=>{inputs={wake:'20',wakeTime:'06:00',med:'15',read:'30',workout:'30',sleep:'8'};saveDraft();render();});
 
@@ -276,11 +772,24 @@ const gifts=[
  {xp:4000,icon:'🧭',name:'Adventure Mind',message:'You are close to the finish. Your reward: plan a mini outing or a new experience you will enjoy.',stamp:'ADVENTURE MIND',color:'EXPLORER EDITION'},
  {xp:5000,icon:'👑',name:'Life XP Grand Champion',message:'You reached 5,000 XP! Your reward: celebrate properly with a special day or a meaningful treat. You earned it.',stamp:'GRAND CHAMPION',color:'THE 5,000 XP EDITION'}
 ];
+
+function setupScrollMotion(){
+ const targets=document.querySelectorAll('.view .card,.view .auth-card,.view .theme-card');
+ if(!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+  });
+ },{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach((el,index)=>{el.classList.add('scroll-reveal');el.style.transitionDelay=(Math.min(index%4,3)*65)+'ms';observer.observe(el);});
+}
+
 function showView(id){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
  if(id==='giftsView')renderGifts();
  if(id==='calculatorView')renderTasks();
+ if(id==='settingsView')renderMissionSettings();
 }
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function renderGifts(){
@@ -295,38 +804,43 @@ function renderGifts(){
  document.querySelectorAll('[data-gift]').forEach(btn=>btn.addEventListener('click',()=>{
   const g=gifts[Number(btn.dataset.gift)];if(allTotal()<g.xp)return;
   $('modalGiftIcon').textContent=g.icon;$('modalGiftTitle').textContent=g.name;$('modalGiftText').textContent=g.message;$('certStamp').textContent=`✦ ${g.stamp} ✦`;$('certMeta').textContent=`Milestone: ${g.xp.toLocaleString()} XP · Awarded: ${dateFromISO(todayISO()).toLocaleDateString()}`;$('certificateCard').dataset.edition=g.color;
-  $('giftModal').classList.add('show');burstSnow(window.innerWidth/2,window.innerHeight/2,22);
+  $('giftModal').classList.add('show');
  }));
 }
+$('addMissionBtn').addEventListener('click',()=>{
+ const name=$('newMissionName').value.trim(),target=Math.max(1,Math.min(30,Number($('newMissionTarget').value)||30)),xp=Math.max(1,Math.min(100,Number($('newMissionXP').value)||10));
+ if(!name){showToast('Enter a mission name first.');return;}
+ const id='custom_'+Date.now();
+ const task={id,name,icon:'✦',base:target,xp,kind:'time',custom:true,hint:`Custom mission target: ${target} minutes.`};
+ missionSettings.custom.push(task);baseTasks.push(task);saveMissionSettings();
+ $('newMissionName').value='';renderMissionSettings();render();showToast('Custom mission added!');
+});
 $('choreSelect').addEventListener('change',()=>{$('customChoreWrap').style.display=$('choreSelect').value==='custom'?'flex':'none';});
 $('claimHomeXP').addEventListener('click',()=>{
  const selected=$('choreSelect').value;const name=selected==='custom'?$('customChore').value.trim():selected;
  if(!name){showToast('Please describe the household task first.');return;}
  db.household.push({id:Date.now()+'-'+Math.random().toString(16).slice(2),date:todayISO(),name,xp:20,claimedAt:new Date().toISOString()});
  if(!saveDB()){db.household.pop();showToast('Could not save. Browser storage may be blocked.');return;}
- $('customChore').value='';render();renderGifts();renderHomeXP();showToast(`Nice work! +20 Home XP for ${name}.`);burstSnow(window.innerWidth/2,window.innerHeight/2,18);
+ $('customChore').value='';render();renderGifts();renderHomeXP();cloudSave();showToast(`Nice work! +20 Home XP for ${name}.`);
 });
 function renderHomeXP(){const today=todayISO(),all=db.household.reduce((a,c)=>a+c.xp,0),todayItems=db.household.filter(c=>c.date===today);$('homeXPTotal').textContent=`${fmt(all)} Home XP`;$('todayHomeXP').textContent=fmt(homeXPFor(today));$('todayChoreCount').textContent=todayItems.length;$('allChoreCount').textContent=db.household.length;const recent=db.household.slice().reverse().slice(0,5);$('choreHistory').innerHTML=recent.length?recent.map(c=>`<div class="home-log"><span>${c.date} · 🏡 ${escapeHTML(c.name)}</span><b>+${c.xp} XP</b></div>`).join(''):'<div class="muted">No home missions claimed yet. Complete a chore and claim your first +20 XP!</div>';}
 $('printCertificate').addEventListener('click',()=>window.print());
 $('closeGiftModal').addEventListener('click',()=>$('giftModal').classList.remove('show'));
 $('giftModal').addEventListener('click',e=>{if(e.target===$('giftModal'))$('giftModal').classList.remove('show')});
-function burstSnow(x,y,count=12){
- const symbols=['❄','✦','❅','·'];
- for(let i=0;i<count;i++){
-  const flake=document.createElement('span');flake.className='click-snow';flake.textContent=symbols[i%symbols.length];
-  flake.style.left=x+'px';flake.style.top=y+'px';
-  const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.5,distance=35+Math.random()*85;
-  flake.style.setProperty('--dx',Math.cos(angle)*distance+'px');flake.style.setProperty('--dy',Math.sin(angle)*distance+'px');
-  flake.style.fontSize=(12+Math.random()*12)+'px';document.body.appendChild(flake);setTimeout(()=>flake.remove(),900);
- }
-}
-document.addEventListener('click',e=>burstSnow(e.clientX,e.clientY,9));
 
-makeSnow();
+
+const initialTheme=localStorage.getItem('lifeXP_theme')||'midnight';
+applyTheme(initialTheme,false);
+if(localStorage.getItem('lifeXP_fontColor')||localStorage.getItem('lifeXP_accentColor'))loadCustomColors();
+else applyCuratedPalette(initialTheme,true);
+setDailyMessage();
+setupScrollMotion();
+
 render();
 renderGifts();
 renderHomeXP();
 if(!storageAvailable)showToast('Storage may be blocked. Save a backup regularly.');
+initAuth();
 </script>
 </body>
 </html>
