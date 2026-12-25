@@ -29,6 +29,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-
 .click-snow{position:fixed;pointer-events:none;z-index:55;color:#fff;text-shadow:0 0 8px #d9f2e3;animation:burst .85s ease-out forwards}@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.snowflake,.click-snow{animation:none;display:none}}@media(max-width:800px){.grid{grid-template-columns:1fr}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.wrap{padding:19px 12px 40px}.card{padding:15px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:18px}.weekgrid{gap:4px}.day{padding:8px 2px}.motivation{padding:20px 15px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="wrap">
