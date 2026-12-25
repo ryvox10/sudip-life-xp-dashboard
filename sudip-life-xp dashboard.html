@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life XP — Level Up Your Life</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--line:#30343d;--text:#f4f5f7;--muted:#a6abb5;--green:#a8e6c1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.015em}
+.wrap{max-width:1040px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:950;letter-spacing:.09em;font-size:12px;color:var(--green)}.date,.muted{color:var(--muted);font-size:13px;font-weight:800}
+.motivation{margin:0 0 20px;padding:25px 26px;border:1px solid var(--line);border-radius:18px;background:#181a1f;text-align:center}.motivation .kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:950}.motivation .quote{font-size:clamp(19px,3vw,27px);font-weight:950;line-height:1.35;margin:12px auto 8px;max-width:760px;color:#fff}.motivation .quote-sub{font-size:13px;color:var(--muted);margin:0;font-weight:800}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0 5px;letter-spacing:-.045em;font-weight:950}.sub{color:var(--muted);margin:0 0 20px;font-weight:800}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}.navbtn{border:1px solid var(--line);background:#191b20;color:var(--text);border-radius:12px;padding:11px 16px;font-weight:950;cursor:pointer}.navbtn.active{background:#d9f2e3;color:#101914;border-color:#d9f2e3}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:1.25fr .85fr;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.hero{position:relative;overflow:hidden}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:950}.big{font-size:42px;font-weight:950;letter-spacing:-.045em;margin:8px 0}.big span{font-size:15px;color:var(--muted);font-weight:900;letter-spacing:0}
+.bar{height:10px;background:#30343d;border-radius:99px;overflow:hidden;margin:14px 0 8px}.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{background:#121419;border:1px solid var(--line);border-radius:13px;padding:13px}.stat b{display:block;font-size:22px;margin-top:5px;font-weight:950}.stat small{color:var(--muted);font-weight:900}
+.section-title{font-size:18px;margin:0 0 5px;font-weight:950}.section-sub{font-size:13px;color:var(--muted);margin:0 0 15px;font-weight:800}.task{padding:14px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}.taskhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.taskname,.xp{font-weight:950}.xp{color:var(--green);white-space:nowrap}.target{font-size:12px;color:var(--muted);margin-top:3px;font-weight:800}
+.controls{display:flex;gap:10px;align-items:center;margin-top:11px;flex-wrap:wrap}.controls label{font-size:12px;color:var(--muted);font-weight:900}input,select{background:#111318;color:var(--text);border:1px solid #414650;border-radius:10px;padding:10px 11px;min-width:0;font-weight:900}input[type=number]{width:105px}input[type=time]{width:125px}
+.taskbar{height:5px;background:#30343d;border-radius:20px;margin-top:10px;overflow:hidden}.taskbar div{height:100%;background:var(--green);border-radius:20px}.btn{border:1px solid #d9f2e3;border-radius:11px;padding:11px 15px;font-weight:950;cursor:pointer;background:#d9f2e3;color:#101914}.btn.secondary{background:#252830;color:var(--text);border:1px solid #414650}.btn:disabled{opacity:.35;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.rest{border:1px solid #665a3c;background:#28251e;color:#f5dfaa;padding:13px;border-radius:12px;margin:14px 0}.history{display:grid;gap:9px}.historyrow{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;background:#121419;border:1px solid var(--line);border-radius:11px;font-size:13px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:#23332a;color:var(--green);font-size:11px;font-weight:950}
+.weekgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}.day{background:#121419;border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px}.day b{display:block;font-size:12px;font-weight:950}.day span{font-size:11px;color:var(--muted);display:block;margin-top:5px;font-weight:900}.day.done{border-color:#56856a;background:#17271e}.day.restday{border-color:#665a3c}
+.gift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.gift{background:#121419;border:1px solid var(--line);border-radius:15px;padding:17px 12px;text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.gift-icon{font-size:37px;line-height:1}.gift-name{font-size:14px;font-weight:950}.gift-need{font-size:12px;color:var(--muted);font-weight:900}.gift button{margin-top:3px}.gift.locked{opacity:.62}.gift.unlocked{border-color:#70977d;background:#19251e}
+.gift-modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.gift-modal.show{display:flex}.modal-card{width:min(420px,100%);background:#1b1e24;border:1px solid #48534c;border-radius:18px;padding:28px;text-align:center}.modal-icon{font-size:58px}.modal-card h2{font-weight:950;margin:12px 0 8px}.modal-card p{color:var(--muted);font-weight:800}
+.cert-stamp{display:inline-block;border:2px solid var(--green);color:var(--green);padding:9px 18px;border-radius:8px;letter-spacing:.14em;font-size:12px;margin:10px auto;font-weight:950}.cert-footer{font-size:11px;line-height:1.7;letter-spacing:.04em}.certificate{border:2px solid #a8e6c1!important;box-shadow:0 0 0 6px #a8e6c122 inset}.home-log{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;background:#121419;border:1px solid var(--line);border-radius:10px;font-size:12px}.home-log b{color:var(--green);white-space:nowrap}
+@media print{body *{visibility:hidden!important}.gift-modal.show,.gift-modal.show *{visibility:visible!important}.gift-modal.show{position:static;display:block!important;background:white!important;padding:0!important}.certificate{width:100%!important;max-width:none!important;min-height:90vh!important;margin:0!important;background:white!important;color:#15251b!important;border:8px double #47785a!important;box-shadow:none!important;display:flex;flex-direction:column;justify-content:center}.certificate p{color:#31483a!important}.certificate .cert-stamp{color:#28613e!important;border-color:#28613e!important}.certificate .actions{display:none!important}.certificate .kicker{color:#47785a!important}}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.6;font-weight:800}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8fff4;color:#082319;padding:12px 17px;border-radius:12px;font-weight:950;box-shadow:0 8px 30px #0005;display:none;z-index:60}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}.snowflake{position:absolute;top:-24px;color:#fff;opacity:.8;text-shadow:0 0 8px #bfe8ff;user-select:none;animation:snowfall linear infinite}@keyframes snowfall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.click-snow{position:fixed;pointer-events:none;z-index:55;color:#fff;text-shadow:0 0 8px #d9f2e3;animation:burst .85s ease-out forwards}@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.snowflake,.click-snow{animation:none;display:none}}@media(max-width:800px){.grid{grid-template-columns:1fr}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.wrap{padding:19px 12px 40px}.card{padding:15px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:18px}.weekgrid{gap:4px}.day{padding:8px 2px}.motivation{padding:20px 15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">✦ LIFE XP / PERSONAL DASHBOARD</div><div class="date" id="todayLabel"></div></div>
+  <div class="motivation">
+    <div class="kicker">A REMINDER</div>
+    <p class="quote">“Become someone your future self can depend on.”</p>
+    <p class="quote-sub">Keep your promises to yourself. One day at a time.</p>
+  </div>
+  <h1>Level up your life.</h1>
+  <p class="sub">Show up daily. Collect XP. Celebrate the work.</p>
+  <nav class="nav" aria-label="Dashboard sections">
+    <button class="navbtn active" data-view="overviewView">Overview</button>
+    <button class="navbtn" data-view="calculatorView">XP Calculator</button>
+    <button class="navbtn" data-view="giftsView">🎁 Gifts</button>
+    <button class="navbtn" data-view="analyticsView">History &amp; Stats</button>
+  </nav>
+
+
+  <main id="overviewView" class="view active">
+  <div class="grid">
+    <section class="card hero">
+      <div class="row"><div class="kicker">Your party mission</div><span class="pill">✦ 5,000 XP GOAL</span></div>
+      <div class="big"><span id="totalXP">0</span> <span>/ 5,000 XP</span></div>
+      <div class="bar"><div class="fill" id="totalBar"></div></div>
+      <div class="row muted"><span id="remaining">5,000 XP to your party</span><span id="percent">0%</span></div>
+      <div class="stats">
+        <div class="stat"><small>Today</small><b id="todayXP">0</b><small>routine + home bonus</small></div>
+        <div class="stat"><small>This week</small><b id="weekXP">0</b><small>routine + home bonus</small></div>
+        <div class="stat"><small>Work days logged</small><b id="daysLogged">0</b><small>of 50 goal days</small></div>
+      </div>
+      <div class="actions"><button class="btn" id="saveBtn">Save today's XP</button><button class="btn secondary" id="clearBtn">Clear inputs</button></div>
+      <p class="muted" style="margin:12px 0 0">Your progress is saved in this browser on this device.</p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Your rules</div><h2 class="section-title" style="margin-top:8px">The 5,000 XP challenge</h2>
+      <p class="section-sub">6 routine days · Saturday rest · Home XP is extra</p>
+      <div class="rest">☀️ <b>Saturday = Rest Day</b><br><span class="muted" style="color:#d7c49c">No XP target. Rest without guilt.</span></div>
+      <div class="history">
+        <div class="historyrow"><span>Routine daily maximum</span><b>100 XP</b></div>
+        <div class="historyrow"><span>Routine weekly maximum</span><b>600 XP + Home XP</b></div>
+        <div class="historyrow"><span>Party milestone</span><b>5,000 XP</b></div>
+        <div class="historyrow"><span>Minimum journey</span><b>50 full days</b></div>
+      </div>
+    </section>
+  </div>
+
+  </main>
+  <main id="calculatorView" class="view">
+  <section class="card" style="margin-top:0">
+    <div class="row"><div><h2 class="section-title">Today's missions</h2><p class="section-sub">Enter the actual time you completed. XP is calculated automatically.</p></div><span class="pill" id="weekPill">WEEK 1 TARGETS</span></div>
+    <div id="restNotice" class="rest" style="display:none">🧘 Saturday is your rest day. No daily XP target today.</div>
+    <div id="tasks"></div>
+    <div class="row" style="margin-top:14px"><span class="muted">Live daily XP</span><b style="font-size:24px;color:var(--green)" id="liveXP">0 / 100</b></div>
+    <div class="bar"><div class="fill" id="liveBar"></div></div>
+    <p class="muted" id="formulaNote">Formula: (actual time ÷ target time) × task XP. Each task is capped at its maximum XP.</p>
+  </section>
+  <section class="card" style="margin-top:16px" id="homeXPCard">
+    <div class="row"><div><h2 class="section-title">🏡 Home XP — Extra missions</h2><p class="section-sub">Ghar ko kaam complete garepachi claim gara. Every completed chore = +20 XP. No daily limit.</p></div><span class="pill" id="homeXPTotal">0 Home XP</span></div>
+    <div class="controls" style="margin-top:8px"><label>What did you complete? <select id="choreSelect"><option>Room cleaned</option><option>Dishes washed</option><option>Floor swept / mopped</option><option>Clothes washed / folded</option><option>Kitchen cleaned</option><option>Groceries / shopping</option><option>Helped with cooking</option><option>Organized something</option><option value="custom">Other household work…</option></select></label><label id="customChoreWrap" style="display:none">Describe it <input id="customChore" type="text" maxlength="60" placeholder="e.g. Watered the garden"></label><button class="btn" id="claimHomeXP">Claim +20 XP</button></div>
+    <div class="row" style="margin-top:14px"><span class="muted">Today's home XP: <b id="todayHomeXP">0</b> · Tasks claimed: <b id="todayChoreCount">0</b></span><span class="muted">All-time claims: <b id="allChoreCount">0</b></span></div>
+    <div class="history" id="choreHistory" style="margin-top:12px"><div class="muted">No home missions claimed yet.</div></div>
+  </section>
+
+  </main>
+  <main id="analyticsView" class="view">
+  <div class="grid" style="margin-top:0">
+    <section class="card">
+      <h2 class="section-title">Weekly target progression</h2>
+      <p class="section-sub">Reading, meditation and workout targets grow by 10% each week. Wake/bath and sleep stay fixed.</p>
+      <div id="targetTable" class="history"></div>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Recent history</h2>
+      <p class="section-sub">Your saved daily results.</p>
+      <div id="history" class="history"><div class="muted">No saved days yet. Start today's missions.</div></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <div class="row"><div><h2 class="section-title">This week's consistency</h2><p class="section-sub">Sunday–Friday are work days. Saturday is rest.</p></div><span class="pill" id="weekTotalLabel">0 XP</span></div>
+    <div class="weekgrid" id="weekGrid"></div>
+  </section>
+  </main>
+  <main id="giftsView" class="view">
+    <section class="card">
+      <div class="kicker">Your milestones</div>
+      <h2 class="section-title" style="margin-top:8px">Seven gifts. Earn every one.</h2>
+      <p class="section-sub">Every 500 XP unlocks a new gift. Reach the milestone, then come here to open it.</p>
+      <div class="row"><b id="giftProgressText">0 / 7 gifts unlocked</b><span class="pill" id="giftXPLabel">0 XP</span></div>
+      <div class="bar"><div class="fill" id="giftProgressBar"></div></div>
+      <div class="gift-grid" id="giftGrid"></div>
+    </section>
+  </main>
+  <footer>Built for your routine · No trading tasks included · Data stays in this browser unless you export it.<br>Tip: Use the same browser and device so your saved progress stays available.</footer>
+</div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>\n<div class="gift-modal" id="giftModal" role="dialog" aria-modal="true"><div class="modal-card certificate" id="certificateCard"><div class="modal-icon" id="modalGiftIcon">🎁</div><div class="kicker">LIFE XP · MILESTONE AWARD</div><h2 id="modalGiftTitle">Gift unlocked!</h2><p id="modalGiftText">You earned this milestone.</p><div class="cert-stamp" id="certStamp">✦ CERTIFIED ✦</div><p id="certMeta" class="cert-footer">Milestone: 500 XP · Awarded: today</p><p class="cert-footer">Awarded for effort, consistency &amp; showing up.<br><b>THE LIFE XP CHALLENGE</b></p><div class="actions" style="justify-content:center"><button class="btn" id="printCertificate">Print / Save PDF</button><button class="btn secondary" id="closeGiftModal">Close</button></div></div></div>
+<script>
+const GOAL=5000, DAILY_MAX=100;
+const baseTasks=[
+ {id:'wake',name:'Wake up by 6:00 AM + bath',icon:'🌅',base:20,xp:15,kind:'wake',hint:'Wake by 6:00 AM and enter bath/prep minutes. Full XP needs both.'},
+ {id:'med',name:'Meditation',icon:'🧘',base:15,xp:15,kind:'time',hint:'Week 1 target: 15 minutes.'},
+ {id:'read',name:'Reading / Study',icon:'📚',base:30,xp:25,kind:'time',hint:'Week 1 target: 30 minutes.'},
+ {id:'workout',name:'Workout',icon:'🏋️',base:30,xp:25,kind:'time',hint:'Week 1 target: 30 minutes.'},
+ {id:'sleep',name:'Sleep',icon:'🌙',base:480,xp:20,kind:'sleep',hint:'Keep the target at 8 hours. Recovery matters.'}
+];
+const $=id=>document.getElementById(id);
+function escapeHTML(v){return String(v).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dateFromISO=s=>new Date(s+'T12:00:00');
+const dayName=s=>dateFromISO(s).toLocaleDateString(undefined,{weekday:'short'});
+const isSaturday=s=>dateFromISO(s).getDay()===6;
+const weekStart=s=>{const d=dateFromISO(s);const offset=(d.getDay()+1)%7;d.setDate(d.getDate()-offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const addDays=(s,n)=>{const d=dateFromISO(s);d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const STORAGE_KEY='lifeXP_v1';
+let storageAvailable=true;
+let db={days:{},household:[],firstDate:null};
+try{
+ const stored=localStorage.getItem(STORAGE_KEY);
+ if(stored){const parsed=JSON.parse(stored);if(parsed&&typeof parsed==='object'&&parsed.days&&typeof parsed.days==='object')db={days:{},household:[],...parsed,household:Array.isArray(parsed.household)?parsed.household:[]};}
+}catch(err){storageAvailable=false;console.warn('Browser storage unavailable:',err);}
+let inputs={wake:'20',wakeTime:'06:00',med:'15',read:'30',workout:'30',sleep:'8'};
+// Restore today's saved values first, otherwise restore the last unfinished draft.
+try{
+ const draft=localStorage.getItem(STORAGE_KEY+'_draft');
+ if(draft)inputs={...inputs,...JSON.parse(draft)};
+ if(db.days[todayISO()]?.inputs) inputs={...inputs,...db.days[todayISO()].inputs};
+}catch(err){console.warn('Could not restore saved inputs:',err);}
+function saveDB(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(db));storageAvailable=true;return true;}
+ catch(err){storageAvailable=false;console.error('Save failed:',err);return false;}
+}
+function saveDraft(){
+ try{localStorage.setItem(STORAGE_KEY+'_draft',JSON.stringify(inputs));}
+ catch(err){storageAvailable=false;console.warn('Draft autosave failed:',err);}
+}
+function weekNumber(date){
+ if(!db.firstDate)return 1;
+ const first=dateFromISO(db.firstDate), current=dateFromISO(date);
+ const days=Math.max(0,Math.floor((current-first)/86400000));
+ return Math.floor(days/7)+1;
+}
+function targetFor(t,w){if(t.id==='wake'||t.id==='sleep')return t.base;return Math.round(t.base*(1+0.1*(w-1))*10)/10}
+function taskXP(t,actual,w,wakeTime){
+ const target=targetFor(t,w);
+ if(t.kind==='wake'){
+   const bath=Math.max(0,Number(actual)||0);
+   const wakePart=(wakeTime && wakeTime<='06:00')?0.5:0;
+   const bathPart=0.5*Math.min(1,bath/target);
+   return t.xp*(wakePart+bathPart);
+ }
+ if(t.kind==='sleep')return t.xp*Math.min(1,Math.max(0,Number(actual)||0)/8);
+ return t.xp*Math.min(1,Math.max(0,Number(actual)||0)/target);
+}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,'')}
+function currentXP(){const w=weekNumber(todayISO());return baseTasks.reduce((s,t)=>s+taskXP(t,inputs[t.id],w,inputs.wakeTime),0)}
+function homeXPFor(date){return db.household.filter(c=>c.date===date).reduce((sum,c)=>sum+(Number(c.xp)||0),0)}
+function allTotal(){return Object.values(db.days).reduce((s,d)=>s+(d.xp||0),0)+db.household.reduce((s,c)=>s+(Number(c.xp)||0),0)}
+function showToast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
+function makeSnow(){const host=$('snow');const flakes=['❄','❅','❆','•'];for(let i=0;i<34;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=flakes[i%flakes.length];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*14)+'px';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.setProperty('--drift',(-45+Math.random()*90)+'px');host.appendChild(f)}}
+function renderTasks(){
+ const today=todayISO(), rest=isSaturday(today), w=weekNumber(today);
+ $('weekPill').textContent=`WEEK ${w} TARGETS`;
+ $('restNotice').style.display=rest?'block':'none';
+ $('tasks').innerHTML=baseTasks.map(t=>{
+  const target=targetFor(t,w), value=inputs[t.id]??'';
+  const earned=taskXP(t,value,w,inputs.wakeTime);
+  let control='';
+  if(t.kind==='wake')control=`<div class="controls"><label>Wake-up time <input type="time" id="wakeTime" value="${inputs.wakeTime}"></label><label>Bath/prep minutes <input type="number" min="0" max="240" id="in-${t.id}" value="${value}"></label></div>`;
+  else if(t.kind==='sleep')control=`<div class="controls"><label>Hours slept <input type="number" min="0" max="24" step="0.25" id="in-${t.id}" value="${value}"></label><span class="muted">Target: 8 hours</span></div>`;
+  else control=`<div class="controls"><label>Actual minutes <input type="number" min="0" max="600" id="in-${t.id}" value="${value}"></label><span class="muted">Target: ${fmt(target)} min</span></div>`;
+  return `<div class="task"><div class="taskhead"><div><div class="taskname">${t.icon} ${t.name}</div><div class="target">${t.hint} · Max ${t.xp} XP</div></div><div class="xp">+${fmt(earned)} / ${t.xp}</div></div>${control}<div class="taskbar"><div style="width:${Math.min(100,earned/t.xp*100)}%"></div></div></div>`;
+ }).join('');
+ baseTasks.forEach(t=>{const el=$('in-'+t.id);if(el)el.addEventListener('input',e=>{inputs[t.id]=e.target.value;saveDraft();updateLiveOnly();});});
+ const wt=$('wakeTime');if(wt)wt.addEventListener('input',e=>{inputs.wakeTime=e.target.value;saveDraft();updateLiveOnly()});
+ $('liveXP').textContent=`${fmt(currentXP())} / 100`;
+ $('liveBar').style.width=`${Math.min(100,currentXP())}%`;
+ $('todayXP').textContent=fmt((db.days[today]?.xp??currentXP())+homeXPFor(today));
+ $('saveBtn').disabled=rest;
+}
+function updateLiveOnly(){
+ const xp=currentXP();
+ $('liveXP').textContent=`${fmt(xp)} / 100`;
+ $('liveBar').style.width=`${Math.min(100,xp)}%`;
+ $('todayXP').textContent=fmt((db.days[todayISO()]?.xp??xp)+homeXPFor(todayISO()));
+ baseTasks.forEach(t=>{
+  const el=$('in-'+t.id);
+  if(el){
+   const earned=taskXP(t,inputs[t.id],weekNumber(todayISO()),inputs.wakeTime);
+   const task=el.closest('.task');
+   if(task){const xpEl=task.querySelector('.xp');if(xpEl)xpEl.textContent=`+${fmt(earned)} / ${t.xp}`;
+    const bar=task.querySelector('.taskbar div');if(bar)bar.style.width=`${Math.min(100,earned/t.xp*100)}%`;}
+  }
+ });
+}
+function renderTargetTable(){
+ const w=weekNumber(todayISO());
+ $('targetTable').innerHTML=baseTasks.map(t=>`<div class="historyrow"><span>${t.icon} ${t.name}</span><b>${t.id==='sleep'?'8h':t.id==='wake'?'20m':fmt(targetFor(t,w))+'m'}</b></div>`).join('')+
+ `<div class="muted" style="margin-top:5px">Current week: ${w}. Targets increase 10% per week for meditation, reading and workout.</div>`;
+}
+function renderHistory(){
+ const entries=Object.entries(db.days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
+ const routine=entries.map(([date,d])=>`<div class="historyrow"><span>${date} · ${dayName(date)} · Routine</span><b style="color:var(--green)">${fmt(d.xp)} XP</b></div>`);const chores=db.household.slice().reverse().slice(0,8).map(c=>`<div class="historyrow"><span>${c.date} · 🏡 ${escapeHTML(c.name)}</span><b style="color:var(--green)">+${c.xp} XP</b></div>`);$('history').innerHTML=[...chores,...routine].join('')||"<div class='muted'>No saved days yet. Start today's missions.</div>"; 
+}
+function renderWeek(){
+ const start=weekStart(todayISO());let total=0;
+ const days=Array.from({length:7},(_,i)=>addDays(start,i));
+ days.forEach(d=>{if(db.days[d])total+=db.days[d].xp||0;total+=homeXPFor(d)});
+ $('weekTotalLabel').textContent=`${fmt(total)} XP`; 
+ $('weekXP').textContent=fmt(total);
+ $('weekGrid').innerHTML=days.map(d=>{
+  const rest=isSaturday(d), entry=db.days[d], label=dayName(d);
+  const dayTotal=(entry?.xp||0)+homeXPFor(d);return `<div class="day ${rest?'restday':''} ${dayTotal?'done':''}"><b>${label}</b><span>${rest?'REST':dayTotal?fmt(dayTotal)+' XP':d===todayISO()?'TODAY':'—'}</span></div>`;
+ }).join('');
+}
+function render(){
+ const today=todayISO(), total=allTotal(), pct=Math.min(100,total/GOAL*100);
+ $('todayLabel').textContent=dateFromISO(today).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+ $('totalXP').textContent=fmt(total);$('totalBar').style.width=pct+'%';$('percent').textContent=Math.floor(pct)+'%';
+ $('remaining').textContent=total>=GOAL?'🎉 PARTY UNLOCKED!':`${fmt(GOAL-total)} XP to your party`;
+ $('daysLogged').textContent=Object.keys(db.days).length;
+ renderTasks();renderTargetTable();renderHistory();renderWeek();renderHomeXP();
+ if(total>=GOAL)$('remaining').textContent='🎉 PARTY UNLOCKED — YOU DID IT!';
+}
+$('saveBtn').addEventListener('click',()=>{
+ const today=todayISO();if(isSaturday(today)){showToast('Saturday is your rest day. Enjoy it!');return}
+ const w=weekNumber(today);
+ const xp=Math.min(100,baseTasks.reduce((s,t)=>s+taskXP(t,inputs[t.id],w,inputs.wakeTime),0));
+ if(!db.firstDate)db.firstDate=today;
+ db.days[today]={xp,inputs:{...inputs},week:w,savedAt:new Date().toISOString()};
+ if(!saveDB()){showToast('Save failed: browser storage is blocked. Try downloading/opening the HTML in Brave.');return;}
+ saveDraft();render();renderGifts();showToast(`Saved! ${fmt(xp)} XP added for today.`);
+});
+$('clearBtn').addEventListener('click',()=>{inputs={wake:'20',wakeTime:'06:00',med:'15',read:'30',workout:'30',sleep:'8'};saveDraft();render();});
+
+const gifts=[
+ {xp:500,icon:'🌟',name:'Promise Keeper',message:'Your first milestone! You kept a promise to yourself. Your reward: take a guilt-free 30-minute fun break.',stamp:'THE PROMISE KEEPER',color:'FIRST LIGHT'},
+ {xp:1000,icon:'🎧',name:'Focus Champion',message:'You are building focus. Your reward: enjoy your favourite playlist or a music break.',stamp:'FOCUS CHAMPION',color:'DEEP FOCUS'},
+ {xp:1750,icon:'🍰',name:'Sweet Progress',message:'Small actions are adding up. Your reward: choose a favourite snack or homemade treat.',stamp:'SWEET PROGRESS',color:'TREAT YOURSELF'},
+ {xp:2500,icon:'🎬',name:'Halfway Hero',message:'Halfway to the big 5,000 XP party! Your reward: choose a movie, game or relaxing evening.',stamp:'HALFWAY HERO',color:'MILESTONE EDITION'},
+ {xp:3250,icon:'📚',name:'Growth Architect',message:'You are designing a stronger routine. Your reward: pick one small useful upgrade for your study space.',stamp:'GROWTH ARCHITECT',color:'BUILDER EDITION'},
+ {xp:4000,icon:'🧭',name:'Adventure Mind',message:'You are close to the finish. Your reward: plan a mini outing or a new experience you will enjoy.',stamp:'ADVENTURE MIND',color:'EXPLORER EDITION'},
+ {xp:5000,icon:'👑',name:'Life XP Grand Champion',message:'You reached 5,000 XP! Your reward: celebrate properly with a special day or a meaningful treat. You earned it.',stamp:'GRAND CHAMPION',color:'THE 5,000 XP EDITION'}
+];
+function showView(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+ if(id==='giftsView')renderGifts();
+ if(id==='calculatorView')renderTasks();
+}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function renderGifts(){
+ const total=allTotal(),unlocked=gifts.filter(g=>total>=g.xp).length;
+ $('giftProgressText').textContent=`${unlocked} / 7 gifts unlocked`;
+ $('giftXPLabel').textContent=`${fmt(total)} XP`;
+ $('giftProgressBar').style.width=(unlocked/7*100)+'%';
+ $('giftGrid').innerHTML=gifts.map((g,i)=>{
+  const open=total>=g.xp;
+  return `<article class="gift ${open?'unlocked':'locked'}"><div class="gift-icon">${open?g.icon:'🔒'}</div><div class="gift-name">${g.name}</div><div class="gift-need">${g.xp.toLocaleString()} XP milestone</div><div class="gift-need">${open?'🎓 Certificate earned':'Keep going to unlock'}</div><button class="btn ${open?'':'secondary'}" ${open?'':'disabled'} data-gift="${i}">${open?'View certificate':'Locked'}</button></article>`;
+ }).join('');
+ document.querySelectorAll('[data-gift]').forEach(btn=>btn.addEventListener('click',()=>{
+  const g=gifts[Number(btn.dataset.gift)];if(allTotal()<g.xp)return;
+  $('modalGiftIcon').textContent=g.icon;$('modalGiftTitle').textContent=g.name;$('modalGiftText').textContent=g.message;$('certStamp').textContent=`✦ ${g.stamp} ✦`;$('certMeta').textContent=`Milestone: ${g.xp.toLocaleString()} XP · Awarded: ${dateFromISO(todayISO()).toLocaleDateString()}`;$('certificateCard').dataset.edition=g.color;
+  $('giftModal').classList.add('show');burstSnow(window.innerWidth/2,window.innerHeight/2,22);
+ }));
+}
+$('choreSelect').addEventListener('change',()=>{$('customChoreWrap').style.display=$('choreSelect').value==='custom'?'flex':'none';});
+$('claimHomeXP').addEventListener('click',()=>{
+ const selected=$('choreSelect').value;const name=selected==='custom'?$('customChore').value.trim():selected;
+ if(!name){showToast('Please describe the household task first.');return;}
+ db.household.push({id:Date.now()+'-'+Math.random().toString(16).slice(2),date:todayISO(),name,xp:20,claimedAt:new Date().toISOString()});
+ if(!saveDB()){db.household.pop();showToast('Could not save. Browser storage may be blocked.');return;}
+ $('customChore').value='';render();renderGifts();renderHomeXP();showToast(`Nice work! +20 Home XP for ${name}.`);burstSnow(window.innerWidth/2,window.innerHeight/2,18);
+});
+function renderHomeXP(){const today=todayISO(),all=db.household.reduce((a,c)=>a+c.xp,0),todayItems=db.household.filter(c=>c.date===today);$('homeXPTotal').textContent=`${fmt(all)} Home XP`;$('todayHomeXP').textContent=fmt(homeXPFor(today));$('todayChoreCount').textContent=todayItems.length;$('allChoreCount').textContent=db.household.length;const recent=db.household.slice().reverse().slice(0,5);$('choreHistory').innerHTML=recent.length?recent.map(c=>`<div class="home-log"><span>${c.date} · 🏡 ${escapeHTML(c.name)}</span><b>+${c.xp} XP</b></div>`).join(''):'<div class="muted">No home missions claimed yet. Complete a chore and claim your first +20 XP!</div>';}
+$('printCertificate').addEventListener('click',()=>window.print());
+$('closeGiftModal').addEventListener('click',()=>$('giftModal').classList.remove('show'));
+$('giftModal').addEventListener('click',e=>{if(e.target===$('giftModal'))$('giftModal').classList.remove('show')});
+function burstSnow(x,y,count=12){
+ const symbols=['❄','✦','❅','·'];
+ for(let i=0;i<count;i++){
+  const flake=document.createElement('span');flake.className='click-snow';flake.textContent=symbols[i%symbols.length];
+  flake.style.left=x+'px';flake.style.top=y+'px';
+  const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.5,distance=35+Math.random()*85;
+  flake.style.setProperty('--dx',Math.cos(angle)*distance+'px');flake.style.setProperty('--dy',Math.sin(angle)*distance+'px');
+  flake.style.fontSize=(12+Math.random()*12)+'px';document.body.appendChild(flake);setTimeout(()=>flake.remove(),900);
+ }
+}
+document.addEventListener('click',e=>burstSnow(e.clientX,e.clientY,9));
+
+makeSnow();
+render();
+renderGifts();
+renderHomeXP();
+if(!storageAvailable)showToast('Storage may be blocked. Save a backup regularly.');
+</script>
+</body>
+</html>
