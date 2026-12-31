@@ -1519,5 +1519,85 @@ rec.querySelector('.section-sub').textContent='Your progress is saved on this de
 rec.querySelector('.actions .btn').textContent='Download your record';
 })();
 </script>
+<script>
+(()=>{
+/* har mission ko XP alag-alag claim garne */
+const isDone=c=>!!c&&c.xp>0;
+const total=claims=>Object.values(claims).reduce((s,c)=>s+c.xp,0);
+/* pahile nai "Save" gareko din lai claimed format ma lagne (XP jasta ko tastai) */
+function claimsOf(entry){
+ if(!entry)return {};
+ if(entry.claims)return entry.claims;
+ const claims={};let left=Number(entry.xp)||0;
+ baseTasks.forEach(t=>{const x=Math.min(left,taskXP(t,entry.inputs?.[t.id],entry.week||1,entry.inputs?.wakeTime));if(x>0){claims[t.id]={xp:x,u:0};left-=x}});
+ if(left>0.01)claims._old={xp:left,u:0};
+ return claims;
+}
+function setClaim(id,xp){
+ const d=todayISO();
+ if(!db.firstDate)db.firstDate=d;
+ const old=db.days[d],entry={...old,inputs:{...(old?.inputs||{})},claims:{...claimsOf(old)},week:weekNumber(d),savedAt:new Date().toISOString()};
+ entry.claims[id]={xp,u:Date.now()};
+ entry.inputs[id]=inputs[id];
+ if(id==='wake')entry.inputs.wakeTime=inputs.wakeTime;
+ entry.xp=total(entry.claims);
+ db.days[d]=entry;
+ if(!saveDB()){if(old)db.days[d]=old;else delete db.days[d];showToast('Save failed: browser storage is blocked.');return false}
+ saveDraft();render();renderGifts();cloudSave();
+ return true;
+}
+function refresh(){
+ const d=todayISO(),rest=isSaturday(d),claims=claimsOf(db.days[d]);
+ baseTasks.forEach(t=>{
+  const input=$('in-'+t.id);if(!input)return;
+  const task=input.closest('.task'),done=isDone(claims[t.id]);
+  const earned=done?claims[t.id].xp:taskXP(t,inputs[t.id],weekNumber(d),inputs.wakeTime);
+  if(done){
+   const saved=db.days[d].inputs||{};
+   input.value=saved[t.id]??input.value;
+   if(t.kind==='wake')$('wakeTime').value=saved.wakeTime??$('wakeTime').value;
+   task.querySelector('.xp').textContent=`+${fmt(earned)} / ${t.xp}`;
+   task.querySelector('.taskbar div').style.width=Math.min(100,earned/t.xp*100)+'%';
+  }
+  task.querySelectorAll('input').forEach(i=>i.disabled=done);
+  let row=task.querySelector('.claimrow');
+  if(!row){row=document.createElement('div');row.className='claimrow actions';task.append(row)}
+  row.innerHTML=done?`<span class="pill">✓ Claimed +${fmt(earned)} XP</span><button type="button" class="btn secondary">Undo</button>`
+   :`<button type="button" class="btn" ${rest||earned<=0?'disabled':''}>${rest?'Rest day':'Claim +'+fmt(earned)+' XP'}</button>`;
+  const b=row.querySelector('button');
+  b.onclick=()=>{
+   if(todayISO()!==d){render();return}
+   if(done){if(setClaim(t.id,0))showToast(`${t.name}: claim undone.`)}
+   else if(setClaim(t.id,earned))showToast(`+${fmt(earned)} XP claimed for ${t.name}!`);
+  };
+ });
+ $('todayXP').textContent=fmt((db.days[d]?.xp||0)+homeXPFor(d));
+ $('daysLogged').textContent=Object.values(db.days).filter(e=>e.xp>0).length;
+}
+const oldTasks=renderTasks;renderTasks=()=>{oldTasks();refresh()};
+const oldLive=updateLiveOnly;updateLiveOnly=()=>{oldLive();refresh()};
+/* duita device ko claim sync huda harauna nadine */
+const oldMerge=mergeProgress;
+mergeProgress=(l,r)=>{
+ const m=oldMerge(l,r);
+ Object.keys(m.days).forEach(d=>{
+  const a=l?.days?.[d],b=r?.days?.[d];
+  if(!a||!b||(!a.claims&&!b.claims))return;
+  const claims={...claimsOf(b)};
+  Object.entries(claimsOf(a)).forEach(([id,c])=>{if(!claims[id]||c.u>=claims[id].u)claims[id]=c});
+  const inp={...b.inputs,...a.inputs};
+  Object.keys(claims).forEach(id=>{const src=[a,b].find(e=>claimsOf(e)[id]?.u===claims[id].u);if(src?.inputs&&id in src.inputs){inp[id]=src.inputs[id];if(id==='wake')inp.wakeTime=src.inputs.wakeTime}});
+  m.days[d]={...m.days[d],claims,inputs:inp,xp:total(claims)};
+ });
+ return m;
+};
+/* "Save today's XP" ko satta mission page kholne button */
+const old=$('saveBtn'),go=old.cloneNode(false);
+go.textContent='Claim mission XP';go.disabled=false;old.replaceWith(go);
+go.onclick=()=>location.hash='missions';
+/* puraano renderTasks le saveBtn.disabled set garchha, tesaile id rakhne */
+render();
+})();
+</script>
 </body>
 </html>
