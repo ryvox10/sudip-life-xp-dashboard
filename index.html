@@ -1905,7 +1905,9 @@ const prevRender=render;render=()=>{prevRender();show()};
 show();
 
 /* colour themes: background, card, text, accent */
-const LOOKS={Graphite:['#111111','#1a1a1a','#ededed','#d4d4d4'],White:['#ffffff','#f5f5f5','#111111','#111111'],
+const LOOKS={'Luxury Dark':['#0a0908','#14120f','#f1ead9','#c9a961'],'Cinematic Dark':['#06080c','#0f131b','#e9e6e1','#e59a55'],
+'Premium SaaS':['#090a0f','#11131b','#eceef5','#6d6af5'],'Gradient':['#0c0a1a','#151129','#f5f2ff','#a855f7'],
+'Awwwards':['#0c0c0c','#141414','#f3efe7','#ff5b22'],Graphite:['#111111','#1a1a1a','#ededed','#d4d4d4'],White:['#ffffff','#f5f5f5','#111111','#111111'],
 Sand:['#f5f1ea','#fffcf7','#2b2620','#8a6d4b'],Sage:['#eef1ec','#fafcf8','#1f2a22','#4f7359'],
 Mist:['#eef1f5','#fbfcfe','#1c2430','#46678c'],Rose:['#f7efef','#fffafa','#2f2224','#a35d6a'],
 Navy:['#0e131c','#161d29','#e6ebf2','#8fb0d8'],Forest:['#0f1411','#18201b','#e4ede6','#8dbb9a'],
@@ -1915,7 +1917,7 @@ const mix=(a,b,p)=>'#'+rgb(a).map((v,i)=>Math.round(v*p+rgb(b)[i]*(1-p)).toStrin
 const lum=h=>{const [r,g,b]=rgb(h);return (r*299+g*587+b*114)/1000};
 let look;
 try{look=JSON.parse(localStorage.getItem('lifeXP_look'))}catch{}
-if(!look||!look.every?.(c=>/^#[0-9a-f]{6}$/i.test(c)))look=LOOKS.Graphite;
+if(!look||!look.every?.(c=>/^#[0-9a-f]{6}$/i.test(c)))look=LOOKS['Luxury Dark'];
 
 const card=make('<section class="card" style="margin-top:16px"><h2 class="section-title">Colour theme</h2><p class="section-sub">Changes the background, cards, text, buttons and logo.</p><div class="looks"></div><div class="picks"></div><p class="muted" role="status"></p></section>');
 document.getElementById('settingsView').append(card);
@@ -1937,6 +1939,7 @@ function apply(c,save){
   .forEach(([k,v])=>root.style.setProperty('--'+k,v));
  root.style.colorScheme=lum(bg)>128?'light':'dark';
  document.body.classList.add('pro');
+ root.dataset.style=Object.keys(LOOKS).find(n=>LOOKS[n].join()===c.join())||'';
  inputs.forEach((el,i)=>el.value=c[i]);
  list.querySelectorAll('.look').forEach(b=>b.classList.toggle('on',b.dataset.look===c.join()));
  warn.textContent=Math.abs(lum(text)-lum(bg))<100||Math.abs(lum(text)-lum(panel))<100?'This text colour may be hard to read.':'';
@@ -1948,6 +1951,44 @@ function apply(c,save){
  dispatchEvent(new Event('resize'));
 }
 apply(look,false);
+})();
+</script>
+<style id="premium">
+/* shared by the five premium styles */
+:is([data-style="Luxury Dark"],[data-style="Cinematic Dark"],[data-style="Premium SaaS"],[data-style="Gradient"],[data-style="Awwwards"]) :is(.card,.auth-card,.ticker figure){border:1px solid color-mix(in srgb,var(--text) 10%,transparent)!important;box-shadow:0 24px 60px #0006,inset 0 1px #ffffff0a!important}
+/* Luxury: gold and serif */
+[data-style="Luxury Dark"] :is(h1,h2,.motto,.ticker blockquote,.big){font-family:'Cormorant Garamond','Playfair Display',Georgia,serif!important;letter-spacing:.01em!important}
+[data-style="Luxury Dark"] :is(.card,.ticker figure){border-color:#c9a96140!important;border-radius:8px!important}
+[data-style="Luxury Dark"] :is(.btn:not(.secondary),.navbtn.active,.fill,.taskbar div){background:linear-gradient(110deg,#a8863f,#ecd9a0 50%,#b9954a)!important;color:#14100a!important}
+[data-style="Luxury Dark"] .motto{color:#e3cc8f}
+/* Cinematic: warm and teal light */
+[data-style="Cinematic Dark"] body{background:radial-gradient(ellipse at 90% 0%,#e59a5526,transparent 45%),radial-gradient(ellipse at 0% 70%,#1f8a9433,transparent 50%),var(--bg)!important;background-attachment:fixed!important}
+[data-style="Cinematic Dark"] .motto{text-transform:uppercase;letter-spacing:.18em;font-weight:300}
+[data-style="Cinematic Dark"] :is(.fill,.taskbar div){background:linear-gradient(90deg,#1f8a94,#e59a55)!important}
+/* SaaS: indigo glow */
+[data-style="Premium SaaS"] body{background:radial-gradient(ellipse 70% 40% at 50% 0%,#6d6af533,transparent),var(--bg)!important;background-attachment:fixed!important}
+[data-style="Premium SaaS"] :is(.card,.ticker figure){border-radius:14px!important}
+[data-style="Premium SaaS"] :is(.btn:not(.secondary),.navbtn.active){border-radius:10px!important;box-shadow:0 6px 24px #6d6af566!important}
+/* Gradient */
+[data-style="Gradient"] body{background:radial-gradient(ellipse at 85% 5%,#ec489940,transparent 45%),radial-gradient(ellipse at 5% 45%,#3b82f638,transparent 45%),radial-gradient(ellipse at 60% 100%,#f59e0b26,transparent 45%),var(--bg)!important;background-attachment:fixed!important}
+[data-style="Gradient"] :is(.btn:not(.secondary),.navbtn.active,.fill,.taskbar div){background:linear-gradient(100deg,#7c3aed,#db2777 55%,#ea580c)!important;color:#fff!important}
+[data-style="Gradient"] .motto{background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Awwwards: big editorial type */
+[data-style="Awwwards"] .motto{text-transform:uppercase;text-align:left;font-size:clamp(34px,7vw,92px);line-height:1;letter-spacing:-.04em;font-weight:900}
+[data-style="Awwwards"] :is(.card,.ticker figure){border-radius:0!important}
+[data-style="Awwwards"] :is(.btn,.navbtn){text-transform:uppercase;letter-spacing:.08em}
+[data-style="Awwwards"] .section-title{font-size:clamp(26px,3vw,40px)!important;letter-spacing:-.03em}
+</style>
+<script>
+(()=>{
+/* claim XP at the bottom of Overview */
+const home=document.getElementById('overviewView');
+const missions=document.getElementById('tasks').closest('.card');
+const chores=document.getElementById('homeXPCard');
+missions.style.marginTop='16px';
+home.append(missions,chores);
+const go=[...home.querySelectorAll('button')].find(b=>b.textContent==='Claim mission XP');
+if(go)go.onclick=()=>missions.scrollIntoView({behavior:'smooth'});
 })();
 </script>
 </body>
